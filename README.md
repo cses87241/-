@@ -2,9 +2,10 @@
 
 每 30 分鐘自動從 Jamf Pro 讀取全校 iPad 電量，找出可能「充電線沒插好或壞掉」的平板。不用每天登入 Jamf，打開網頁就知道今天要去檢查哪幾台。
 
-- 石門國小的正式網站：https://cagoooo.github.io/ipad-battery-monitor/
+- 下坑國小的正式網站：https://cses87241.github.io/-/
 - 開源授權：MIT（可以自由使用、修改、分享，請保留 `LICENSE` 裡的原作者標示）
 - 不用架主機、不用付費：GitHub Actions 抓資料，GitHub Pages 放網頁，Google Apps Script 當鬧鐘
+- 此版本基於 [cagoooo/ipad-battery-monitor](https://github.com/cagoooo/ipad-battery-monitor) 改製，適用於高雄市路竹區下坑國民小學
 
 ## 它會做什麼
 
@@ -17,7 +18,7 @@
 |---|---|
 | 電量危險 | 低於 20% |
 | 電量偏低 | 20–49% |
-| 半夜沒充飽 | 學生車平板在 0:00–7:30 回報時不到 80%，而且之後沒有回升到 80%；只要之後電量開始上升（比途中最低點多 2% 以上，代表線插好了），之後的下一輪更新（通常約 30 分鐘）就會自動從清單消失 |
+| 半夜沒充飽 | 平板在 0:00–7:30 回報時不到 80%，而且之後沒有回升到 80%；只要之後電量開始上升（比途中最低點多 2% 以上，代表線插好了），之後的下一輪更新（通常約 30 分鐘）就會自動從清單消失 |
 | 連續低電量 | 最新一次回報和「至少 2 小時前」的那次回報都低於 50%，而且沒有回升 |
 | 很久沒回報 | 超過 72 小時沒有回報電量（畫面上的電量是舊的） |
 
@@ -38,7 +39,7 @@
 | `scripts/fetch_jamf.py` | 從 Jamf 抓資料、判斷問題、推播（只用 Python 標準函式庫） |
 | `.github/workflows/monitor.yml` | GitHub 自動流程：抓資料 → 發布網頁 |
 | `site/` | 網頁（純 HTML／CSS／JS，讀 `data.json`） |
-| `gas/Code.gs` | Apps Script 鬧鐘：每 30 分鐘叫 GitHub 跑一次（GitHub 內建排程常延遲好幾小時，只當每 6 小時的備援） |
+| `gas/Code.gs` | Apps Script 鬧鐘：每 30 分鐘叫 GitHub 跑一次（GitHub 內建排程常延遲好幾個小時，只當每 6 小時的備援） |
 
 ---
 
@@ -135,7 +136,7 @@ GitHub 內建的定時執行常常晚好幾個小時才跑，所以石門改用 
    - Permissions：**Actions** 設 **Read and write**，其他都不用
    - 複製產生的金鑰（`github_pat_` 開頭）
 2. **建 Apps Script**：到 https://script.google.com 新增專案，把 `gas/Code.gs` 的內容貼進去，把第一行的 `REPO` 改成「你的帳號/你的專案名稱」。
-3. **存金鑰**：左邊齒輪「專案設定」→ 最下面「指令碼屬性」→ 新增屬性，名稱 `GITHUB_TOKEN`，值貼上金鑰。
+3. **存金鑰**：左邊歪輪「專案設定」→ 最下面「指令碼屬性」→ 新增屬性，名稱 `GITHUB_TOKEN`，值貼上金鑰。
 4. **啟動**：回到編輯器，上方函式選 `setup` → 執行 → 照畫面按「審查權限 → 允許」。
 
 之後每 30 分鐘會自動觸發。如果金鑰過期，Google 會寄「啟動失敗 HTTP 401」的通知信，到 GitHub 換一把新金鑰、更新指令碼屬性就好。
@@ -154,4 +155,5 @@ MIT License，詳見 [`LICENSE`](LICENSE)。歡迎各校改成自己的版本，
 
 ---
 
-Made with ❤️ by [阿凱老師](https://cagoooo.github.io/Akai/)・桃園市龍潭區石門國民小學
+Made with ❤️ by [阿凱老師](https://cagoooo.github.io/Akai/)・桃園市龍潭區石門國民小學  
+下坑國小版本改製自上述開源專案。

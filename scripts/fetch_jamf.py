@@ -141,8 +141,9 @@ def classify(username: str, name: str):
     for key in (username, name):
         key = (key or "").upper()
         for prefix, label, kind in CARTS:
-            if re.search(rf"(^|[-_]){re.escape(prefix)}[-_]", key):
-                m = re.search(r"-(\d+)\s*$", key)
+            # 支援兩種寫法：A-01 / A_01，以及 A01、B29 這種字母直接接數字
+            if re.search(rf"(^|[-_]){re.escape(prefix)}([_-]|\d)", key):
+                m = re.search(rf"{re.escape(prefix)}[-_]?(\d+)", key)
                 return prefix, label, kind, (int(m.group(1)) if m else None)
     return "OTHER", OTHER, "other", None
 

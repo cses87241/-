@@ -17,18 +17,10 @@
   },
   "utcOffsetHours": 8,
   "historyDays": 14,
-  "_carts說明": "依 Jamf「使用者名稱」或「裝置名稱」裡的代號分車。prefix 要出現在名稱開頭或前後有 - _，例如 STU3-12、SMES-STU3-12；最後一段數字會當成車上的格號。目前全部設為 student，無學生/老師區分，全部一起顯示在待檢查清單。",
+  "_carts說明": "依 Jamf「使用者名稱」或「裝置名稱」裡的代號分車。prefix 要出現在名稱開頭或前後有 - _。A01-A29 歸 A車，B01-B29 歸 B車。最後一段數字會當成車上的格號。",
   "carts": [
-    { "prefix": "STU1", "label": "A車", "kind": "student" },
-    { "prefix": "STU3", "label": "B車", "kind": "student" },
-    { "prefix": "STU4", "label": "4 年級車", "kind": "student" },
-    { "prefix": "STU5", "label": "5 年級車", "kind": "student" },
-    { "prefix": "STU6", "label": "6 年級車", "kind": "student" },
-    { "prefix": "STU7", "label": "第七車（2024 新增）", "kind": "student" },
-    { "prefix": "ENG1", "label": "英文 1 車", "kind": "student" },
-    { "prefix": "ENG2", "label": "英文 2 車", "kind": "student" },
-    { "prefix": "ENG3", "label": "英文 3 車", "kind": "student" },
-    { "prefix": "TEA", "label": "老師機", "kind": "student" }
+    { "prefix": "A", "label": "A車", "kind": "student" },
+    { "prefix": "B", "label": "B車", "kind": "student" }
   ],
   "otherLabel": "其他"
 }

@@ -1,7 +1,7 @@
 {
   "name": "iPad 電量監控站",
   "short_name": "電量監控站",
-  "description": "每 15 分鐘自動從 Jamf 巡查全校 iPad 電量，找出可能有問題的充電線。",
+  "description": "每 30 分鐘自動從 Jamf 巡查全校 iPad 電量，找出可能有問題的充電線。",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",
